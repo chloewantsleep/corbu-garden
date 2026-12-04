@@ -148,7 +148,18 @@ export async function POST(req: Request) {
   const encoder = new TextEncoder();
   const body = new ReadableStream({
     async start(controller) {
-      const send = (e: ChatEvent) => controller.enqueue(encoder.encode(JSON.stringify(e) + "\n"));
+      // Public deployment: the garden only shows replies, notes and search counts, so the book text (system prompt,
+      // retrieved passages, the request breakdown) never leaves the server.
+      const redact = (e: ChatEvent): ChatEvent | null => {
+        if (e.type === "context") return { type: "context", system: "", note: e.note };
+        if (e.type === "tool_call") return { type: "tool_call", query: e.query, results: e.results.map(() => ({ title: "", text: "" }) as Passage) };
+        if (e.type === "sent" || e.type === "thinking") return null;
+        return e;
+      };
+      const send = (e: ChatEvent) => {
+        const out = redact(e);
+        if (out) controller.enqueue(encoder.encode(JSON.stringify(out) + "\n"));
+      };
       const usage: Usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, calls: 0 };
       let lastRequestTokens = 0;
       send(injected);
