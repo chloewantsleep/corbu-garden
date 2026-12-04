@@ -1,0 +1,252 @@
+/* Build-a-Bot Wizard: a Windows 98 desktop for BotPage.jsx. Low-fi on purpose: one grey, four bevel shades, no images. */
+
+.w98 {
+  --face: #c0c0c0; --hi: #fff; --light: #dfdfdf; --shadow: #808080; --dark: #0a0a0a; --navy: #000080; --teal: #008080;
+  --raised: inset -1px -1px var(--dark), inset 1px 1px var(--hi), inset -2px -2px var(--shadow), inset 2px 2px var(--light);
+  --sunken: inset -1px -1px var(--hi), inset 1px 1px var(--shadow), inset -2px -2px var(--light), inset 2px 2px var(--dark);
+  --pressed: inset -1px -1px var(--hi), inset 1px 1px var(--dark), inset -2px -2px var(--light), inset 2px 2px var(--shadow);
+  min-height: 100vh; background: var(--teal); color: #000;
+  font: 13px/1.4 Tahoma, "MS Sans Serif", "Microsoft Sans Serif", Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: none; font-smooth: never;
+}
+.w98 * { box-sizing: border-box; }
+/* ResetShell's "back to the full studio" link is hidden on the desktop; Start > Shut Down... does the same. */
+.reset-plain:has(.w98) .reset-undo { display: none; }
+
+.w98-desktop { position: relative; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; padding: 32px 16px 72px; }
+
+/* Desktop icons */
+.w98-icons { display: flex; flex-direction: column; gap: 18px; width: 84px; flex: none; }
+.w98-icon { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; text-align: center; text-decoration: none; font-size: 12px; }
+.w98 a.w98-icon, .w98 a.w98-icon:visited { color: #fff; text-decoration: none; }
+.w98 button.w98-icon, .w98 button.w98-icon:active:not(:disabled) { min-width: 0; height: auto; padding: 0; background: none; box-shadow: none; color: #fff; font-size: 12px; }
+.w98-icon:focus-visible span:last-child, .w98-icon:hover span:last-child { background: var(--navy); outline: 1px dotted #fff; }
+.w98-icon-img { position: relative; display: grid; place-items: center; width: 36px; height: 32px; }
+.w98-icon-pc::before { content: ""; width: 30px; height: 22px; background: #2a6fb8; border: 3px solid var(--face); box-shadow: 0 0 0 1px var(--dark); }
+.w98-icon-pc::after { content: ""; position: absolute; bottom: 0; width: 18px; height: 5px; background: var(--face); box-shadow: 0 0 0 1px var(--dark); }
+.w98-icon-folder::before { content: ""; width: 32px; height: 22px; margin-top: 6px; background: #f3d36b; box-shadow: 0 0 0 1px #8a6d10; }
+.w98-icon-folder::after { content: ""; position: absolute; top: 3px; left: 2px; width: 14px; height: 6px; background: #f3d36b; box-shadow: 0 0 0 1px #8a6d10; }
+.w98-icon-bin::before { content: ""; width: 22px; height: 26px; margin-top: 4px; background: repeating-linear-gradient(90deg, #dfe8ef 0 3px, #9fb2c1 3px 4px); box-shadow: 0 0 0 1px #3a4a57; }
+.w98-icon-cat svg { width: 34px; height: auto; }
+
+/* Windows */
+.w98-window { width: min(620px, 100%); padding: 3px; background: var(--face); box-shadow: var(--raised); }
+/* Corbu lies along the top of the wizard, as cats do on warm machines. */
+.w98-wizard { position: relative; margin-top: 44px; }
+.w98-cat-perch { position: absolute; left: 18px; right: 8px; bottom: calc(100% - 3px); overflow: hidden; pointer-events: none; }
+.w98-cat-perch .w98-cat { margin: 0; max-width: none; }
+.w98-titlebar { display: flex; justify-content: space-between; align-items: center; height: 22px; padding: 0 3px 0 6px; background: linear-gradient(90deg, var(--navy), #1084d0); color: #fff; font-weight: bold; }
+.w98-titlebar { user-select: none; }
+.w98-titlebuttons { display: flex; gap: 2px; }
+.w98 .w98-tb { display: grid; place-items: center; min-width: 0; width: 16px; height: 14px; padding: 0; font: bold 10px/1 Tahoma, sans-serif; }
+.w98 .w98-tb:active:not(:disabled) { padding: 1px 0 0 1px; }
+.w98 .w98-tb-close { margin-left: 2px; }
+
+/* Resizing, maximizing, minimizing (useWindow.js). A dragged window keeps its size; its inner panes stretch to fill it. */
+.w98-window { position: relative; display: flex; flex-direction: column; }
+.w98-window[hidden] { display: none; }
+.w98-window.is-sized { max-width: none; }
+.w98-window.is-max { position: fixed; inset: 0 0 30px 0; z-index: 50; width: auto; max-width: none; height: auto; margin: 0; }
+.w98-wizard.is-max { top: 44px; }
+.w98-grip { position: absolute; right: 2px; bottom: 2px; z-index: 1; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none;
+  background: linear-gradient(135deg, var(--face) 0 55%, transparent 55%), repeating-linear-gradient(135deg, var(--face) 0 3px, var(--hi) 3px 4px, var(--shadow) 4px 6px); }
+
+.w98-body { display: flex; flex: 1; gap: 16px; padding: 14px 12px 10px; min-height: 360px; overflow: auto; }
+.w98-wizard.is-sized .w98-body, .w98-wizard.is-max .w98-body { min-height: 0; }
+.w98-side { flex: none; width: 128px; padding: 12px 8px; background: var(--teal); box-shadow: var(--sunken); color: #fff; text-align: center; }
+.w98-side p { margin: 10px 0 0; font-size: 12px; }
+.w98-side .w98-side-step { margin-top: 2px; font-weight: bold; }
+.w98-cat { display: block; margin: 8px auto 0; max-width: 100%; height: auto; image-rendering: pixelated; }
+.w98-page { flex: 1; min-width: 0; }
+.w98 h1 { margin: 2px 0 10px; font: bold 16px/1.3 Tahoma, "MS Sans Serif", sans-serif; letter-spacing: 0; }
+.w98-page p { margin: 0 0 10px; }
+.w98-small { font-size: 12px; color: #333; }
+
+.w98 fieldset { margin: 0 0 10px; padding: 8px 10px 6px; border: 0; box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--shadow), inset -2px -2px var(--shadow), inset 2px 2px var(--hi); }
+.w98 legend { padding: 0 3px; }
+.w98-radio { display: flex; gap: 6px; align-items: flex-start; margin: 2px 0 6px; cursor: pointer; }
+.w98-radio input { margin: 2px 0 0; accent-color: #000; }
+.w98 input[type="range"] { flex: 1; accent-color: var(--navy); }
+
+.w98-field { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.w98-field-top { align-items: flex-start; }
+.w98-field input, .w98-field select, .w98-field textarea { flex: 1; min-width: 0; }
+.w98 input[type="text"], .w98 input:not([type]), .w98 select, .w98 textarea {
+  padding: 3px 4px; border: 0; border-radius: 0; background: #fff; color: #000; font: inherit; box-shadow: var(--sunken); outline: none;
+}
+.w98 select { appearance: auto; }
+.w98 input:focus-visible, .w98 select:focus-visible, .w98 textarea:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+.w98-notepad { display: block; width: 100%; resize: vertical; font: 12px/1.35 "Courier New", Courier, monospace !important; }
+
+.w98-summary { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 0 0 12px; padding: 8px 10px; background: #fff; box-shadow: var(--sunken); }
+.w98-summary dt { font-weight: bold; }
+.w98-summary dd { margin: 0; }
+
+.w98-progress-wrap p { margin: 0 0 4px; }
+.w98-progress { display: flex; gap: 2px; height: 20px; padding: 3px; background: #fff; box-shadow: var(--sunken); }
+.w98-progress i { width: calc((100% - 38px) / 20); background: var(--navy); }
+
+/* Buttons */
+.w98-buttons { display: flex; justify-content: flex-end; gap: 6px; padding: 10px 12px 10px; border-top: 1px solid var(--shadow); box-shadow: inset 0 1px var(--hi); }
+.w98-buttons-center { justify-content: center; border: 0; box-shadow: none; }
+.w98 button { min-width: 75px; height: 23px; padding: 0 10px; border: 0; border-radius: 0; background: var(--face); color: #000; font: inherit; box-shadow: var(--raised); cursor: pointer; }
+.w98 button:active:not(:disabled) { box-shadow: var(--pressed); padding: 1px 9px 0 11px; }
+.w98 button:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+.w98 button:disabled { color: var(--shadow); text-shadow: 1px 1px var(--hi); cursor: default; }
+
+/* Instant message window */
+.w98-chat { display: flex; flex-direction: column; width: min(400px, 100%); margin-top: 44px; }
+.w98-menubar { display: flex; gap: 12px; padding: 3px 6px; }
+.w98-chat-log { flex: 1 1 auto; height: 300px; margin: 0 4px; padding: 6px 8px; overflow-y: auto; background: #fff; box-shadow: var(--sunken); font: 13px/1.45 Arial, Helvetica, sans-serif; }
+.w98-chat-log p { margin: 0 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.w98-chat-line.is-me .w98-chat-who { color: #d00000; }
+.w98-chat-line.is-bot .w98-chat-who { color: #0000d0; }
+.w98-chat-sys { color: #808080; font-size: 12px; font-style: italic; }
+/* The meadow mode's replies are a whole scene: no speaker prefix, a little air around them, names in the bot's blue. */
+.w98-chat-line.is-scene { margin: 4px 0 10px; padding-left: 8px; border-left: 3px solid #7cb342; }
+.w98-chat-line.is-scene b { color: #0000d0; }
+.w98-chat-line.is-scene i { color: #3a6b1f; }
+.w98-chat-compose { display: flex; gap: 6px; align-items: stretch; padding: 6px 4px; }
+.w98-chat-compose textarea { flex: 1; min-width: 0; resize: none; }
+.w98-chat.is-sized .w98-chat-log, .w98-chat.is-max .w98-chat-log { height: auto; min-height: 80px; }
+.w98-chat-compose button { height: auto; min-width: 64px; }
+.w98-statusbar { margin: 0 2px 2px; padding: 2px 6px; box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--shadow); font-size: 11px; color: #222; }
+
+/* Dialog */
+.w98-dialog-backdrop { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; }
+.w98-dialog { width: min(380px, 100%); box-shadow: var(--raised), 4px 4px 0 rgba(0, 0, 0, .35); }
+.w98-dialog-body { display: flex; gap: 14px; align-items: flex-start; padding: 16px 14px 4px; }
+.w98-dialog-body p { margin: 4px 0 0; }
+.w98-dialog-icon { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; font: bold 20px/1 Georgia, serif; box-shadow: 1px 1px 0 var(--shadow); }
+.w98-dialog-icon.is-info { background: #1a4fd0; }
+.w98-dialog-icon.is-error { background: #d01a1a; font-family: Tahoma, sans-serif; }
+
+/* Taskbar */
+.w98-taskbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 4px; height: 30px; padding: 3px 2px; background: var(--face); box-shadow: inset 0 1px var(--light), inset 0 2px var(--hi); }
+.w98 .w98-start { display: flex; align-items: center; gap: 4px; min-width: 0; height: 24px; padding: 0 6px 0 4px; font-weight: bold; }
+.w98-logo { display: grid; grid-template-columns: 7px 7px; gap: 1px; transform: skewY(-6deg); }
+.w98-logo i { width: 7px; height: 6px; }
+.w98-logo i:nth-child(1) { background: #e8401c; } .w98-logo i:nth-child(2) { background: #3fa535; }
+.w98-logo i:nth-child(3) { background: #1d6fd6; } .w98-logo i:nth-child(4) { background: #f6c40f; }
+.w98 .w98-task { display: block; width: 180px; min-width: 0; max-width: 30vw; height: 24px; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left; }
+.w98 .w98-task.is-active { font-weight: bold; box-shadow: var(--pressed); background: repeating-conic-gradient(var(--face) 0 25%, var(--hi) 0 50%) 0 0 / 2px 2px; }
+.w98 .w98-start.is-pressed { box-shadow: var(--pressed); }
+
+/* Start menu */
+.w98-start-wrap { position: relative; }
+.w98-startmenu { position: absolute; left: -2px; bottom: 27px; z-index: 55; display: flex; min-width: 200px; padding: 3px; background: var(--face); box-shadow: var(--raised), 2px 2px 0 rgba(0, 0, 0, .35); }
+.w98-startmenu-band { display: flex; align-items: flex-end; width: 22px; padding: 6px 0; background: linear-gradient(0deg, var(--navy), #1084d0); color: #c0c0c0; font: 16px/1 Tahoma, sans-serif; writing-mode: vertical-rl; transform: rotate(180deg); }
+.w98-startmenu-band b { color: #fff; font-weight: 900; }
+.w98-startmenu ul { flex: 1; margin: 0; padding: 0; list-style: none; }
+.w98 .w98-startmenu button, .w98 .w98-startmenu a { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 12px 0 6px; background: none; box-shadow: none; color: #000; text-align: left; text-decoration: none; font-weight: normal; }
+.w98 .w98-startmenu button:hover, .w98 .w98-startmenu a:hover, .w98 .w98-startmenu :focus-visible { background: var(--navy); color: #fff; outline: none; }
+.w98 .w98-startmenu button:active:not(:disabled) { padding: 0 12px 0 6px; box-shadow: none; }
+.w98-startmenu .w98-icon-img { flex: none; transform: scale(.75); }
+.w98-startmenu-sep { height: 0; margin: 3px 2px; border-top: 1px solid var(--shadow); border-bottom: 1px solid var(--hi); }
+.w98-icon-wizard::before { content: ""; width: 26px; height: 22px; background: linear-gradient(var(--navy) 0 5px, #fff 5px); box-shadow: 0 0 0 1px var(--dark), 2px 2px 0 1px var(--shadow); }
+.w98-icon-wizard::after { content: ""; position: absolute; right: 2px; bottom: 0; width: 10px; height: 10px; background: #f6c40f; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.w98-icon-shutdown::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: #d01a1a; box-shadow: 0 0 0 1px var(--dark); }
+.w98-icon-shutdown::after { content: ""; position: absolute; width: 3px; height: 12px; top: 4px; background: #fff; }
+.w98-tray { margin-left: auto; display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 10px 0 6px; box-shadow: inset -1px -1px var(--hi), inset 1px 1px var(--shadow); font-size: 12px; }
+.w98-tray-icon { position: relative; display: grid; place-items: center; width: 22px; height: 16px; }
+.w98-tray-icon .w98-cat { width: 22px; height: auto; margin: 0; }
+.w98-tray-icon::after { content: ""; position: absolute; right: -2px; bottom: -1px; width: 5px; height: 5px; background: #e0a800; box-shadow: 0 0 0 1px #000; }
+.w98-tray-icon.is-ok::after { background: #1fa31f; }
+
+@media (max-width: 640px) {
+  .w98-desktop { flex-direction: column; padding-top: 28px; }
+  .w98-icons { flex-direction: row; width: 100%; justify-content: space-between; }
+  .w98-body { flex-direction: column; }
+  .w98-side { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; }
+  .w98-side .w98-cat { width: 68px; margin: 0; }
+  .w98-side p { margin: 0; }
+}
+
+/* The garden (Garden.jsx): a 160 × 90 pixel meadow on top of the instant-message window. */
+.w98-chat { width: min(560px, 100%); }
+.w98-chat-garden { margin: 0 4px 4px; padding: 2px; box-shadow: var(--sunken); }
+.garden { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #8cc8f0; image-rendering: pixelated; }
+.garden-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.garden-cat { transition: transform 2.4s steps(24, end); }
+.garden-sprite.is-walking { animation: garden-step .3s steps(1) infinite; }
+.garden-sprite.is-speaking { animation: garden-talk .5s steps(1) infinite; }
+@keyframes garden-step { 50% { transform: translateY(-1px); } }
+@keyframes garden-talk { 50% { transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) { .garden-cat { transition: none; } .garden-sprite { animation: none !important; } }
+.garden-caption { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: max-content; max-width: 86%; margin: 0; padding: 2px 8px;
+  background: rgba(0, 0, 0, .55); color: #fff; font: italic 12px/1.35 Georgia, "Times New Roman", serif; text-align: center; }
+.garden-bubble { position: absolute; max-width: 62%; max-height: 52%; overflow-y: auto; padding: 5px 8px; border: 1px solid #000; background: #ffffe1;
+  font: 12px/1.35 Tahoma, "MS Sans Serif", sans-serif; box-shadow: 2px 2px 0 rgba(0, 0, 0, .35); white-space: pre-wrap; }
+.garden-bubble b { display: block; font-size: 11px; }
+.garden-bubble.is-phil b { color: #0000d0; }
+.garden-bubble.is-cat b { color: #7a4a1a; }
+.garden-start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.w98 .garden-start { min-width: 120px; height: 28px; font-weight: bold; }
+.garden-nav { position: absolute; right: 4px; bottom: 4px; display: flex; align-items: center; gap: 2px; padding: 1px; background: var(--face); box-shadow: var(--raised); font-size: 11px; }
+.garden-nav span { padding: 0 4px; }
+.w98 .garden-nav button { min-width: 0; width: 20px; height: 18px; padding: 0; font-size: 9px; }
+.w98-chat.is-sized .w98-chat-log, .w98-chat.is-max .w98-chat-log { min-height: 60px; }
+.w98-chat .w98-chat-log { height: 150px; }
+.w98-chat.is-max .w98-chat-garden { max-width: calc((100vh - 280px) * 16 / 9); width: 100%; align-self: center; }
+
+/* The encounter step: four figures to pick from. */
+.w98-encounters { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; }
+.w98 .w98-encounter { position: relative; margin: 0; padding: 6px; background: #fff; box-shadow: var(--sunken); }
+.w98 .w98-encounter input { position: absolute; top: 6px; left: 6px; }
+.w98-encounter > span { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 100%; text-align: center; }
+.w98-encounter:has(input:checked) { outline: 1px dotted #000; outline-offset: -4px; background: #dfe9ff; }
+.w98-encounter-figure { display: grid; place-items: end center; height: 82px; }
+.w98-side-pair { display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
+.w98-side-pair .w98-cat { width: 70px; margin: 0; }
+.w98-buttons .w98-buttons-left { margin-right: auto; }
+
+/* One screen, no page scroll: the desktop fills the window above the taskbar, the wizard sits beside the icons and the
+   garden window takes the top right. Each window scrolls inside itself when the screen is short. */
+@media (min-width: 641px) {
+  .w98 { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .w98-desktop { flex-wrap: nowrap; height: calc(100% - 30px); padding: 32px 16px 12px; overflow: hidden; }
+  .w98-wizard { flex-shrink: 1; min-width: 420px; max-height: calc(100% - 44px); }
+  .w98-body { min-height: min(360px, calc(100dvh - 230px)); }
+  .w98-chat { margin: 0 0 0 auto; flex-shrink: 1; min-width: 320px; max-height: 100%; }
+  .w98-chat .w98-chat-log { flex: 1 1 150px; height: auto; min-height: 60px; }
+  .w98-chat-garden { flex: none; }
+}
+
+/* The three choices under the garden, text-adventure style. */
+.garden-choices { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 2px 2px; }
+.w98 .garden-choices button { flex: 1 1 140px; height: auto; min-height: 23px; padding: 3px 8px; text-align: left; font-size: 12px; }
+.w98 .garden-choices button::before { content: "▸ "; }
+.garden-bubble.is-me b { color: #d00000; }
+
+/* The side panel: the steps as a list, each with a thumbnail and what was chosen there. */
+.w98-steps { margin: 0; padding: 0; list-style: none; text-align: left; }
+.w98-steps li + li { margin-top: 4px; }
+.w98 .w98-steps button { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; height: auto; padding: 3px; background: none; box-shadow: none; color: #fff; text-align: left; font-size: 12px; text-shadow: none; }
+.w98 .w98-steps button:active:not(:disabled) { padding: 3px; box-shadow: none; }
+.w98 .w98-steps button:disabled { color: rgba(255, 255, 255, .5); }
+.w98 .w98-steps .is-current button { background: var(--navy); outline: 1px dotted #fff; outline-offset: -1px; }
+.w98-thumb { flex: none; display: grid; place-items: center; width: 30px; height: 30px; overflow: hidden; background: #fff; box-shadow: var(--sunken); }
+.w98-thumb .w98-cat { width: 26px; margin: 0; }
+.w98-thumb svg { max-height: 26px; width: auto; }
+.w98-steps button:disabled .w98-thumb { opacity: .55; }
+.w98-step-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.w98-step-text small { overflow: hidden; color: #cfe; font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.w98-thumb-q { color: var(--shadow); font: bold 16px/1 Tahoma, sans-serif; }
+.w98-thumb-book { width: 18px; height: 22px; background: linear-gradient(90deg, #6b2a1e 0 4px, #a8432f 4px); box-shadow: 0 0 0 1px var(--dark), inset -2px 0 #f4f1e6; }
+.w98-thumb-speech { position: relative; width: 22px; height: 14px; margin-bottom: 4px; background: #ffffe1; box-shadow: 0 0 0 1px var(--dark); }
+.w98-thumb-speech::after { content: ""; position: absolute; left: 4px; bottom: -5px; border: 4px solid transparent; border-top-color: var(--dark); border-left-color: var(--dark); }
+.w98-thumb-disk { width: 20px; height: 20px; background: linear-gradient(#c0c0c0 0 8px, #1d1d6b 8px); box-shadow: 0 0 0 1px var(--dark), inset 4px 0 #1d1d6b, inset -4px 0 #1d1d6b; }
+@media (min-width: 641px) { .w98-side { width: 156px; } }
+
+/* The side panel in the window's own grey, sunken like a list box. */
+.w98 .w98-side { background: var(--face); color: #000; }
+.w98 .w98-steps button { color: #000; }
+.w98 .w98-steps button:disabled { color: var(--shadow); text-shadow: 1px 1px var(--hi); }
+.w98 .w98-steps .is-current button { color: #fff; outline-color: #000; }
+.w98-step-text small { color: #444; }
+.w98-steps .is-current .w98-step-text small { color: #cfe; }
+.w98-titlebar { touch-action: none; }
+/* Windows stack among themselves (useWindow.js raises the one clicked last); the desktop keeps that stacking to
+   itself, so the taskbar and Start menu stay on top, and the result dialog stays above every window. */
+.w98-desktop { isolation: isolate; }
+.w98-dialog-backdrop { z-index: 100000; }

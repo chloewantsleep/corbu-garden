@@ -1,0 +1,9 @@
+/* What the page had around it on the course site after Reset: plain white, browser defaults. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #000; color-scheme: light; }
+a { color: inherit; text-decoration: none; }
+.reset-plain { min-height: 100vh; background: #fff; color: #000; }
+.reset-plain :where(a) { color: #0000ee; text-decoration: underline; }
+.reset-plain :where(a:visited) { color: #551a8b; }
+.reset-plain :where(h1, h2, h3) { font-family: Times, "Times New Roman", serif; font-weight: bold; letter-spacing: normal; }
+.reset-plain :where(input, select, textarea, button) { font: revert; color: revert; background: revert; border: revert; }
