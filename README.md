@@ -23,46 +23,45 @@ Building the bot is part of the piece. The wizard exposes the decisions that usu
 has read, how it looks things up, and what instructions sit in front of every conversation. The system prompt is
 shown in a Notepad box before you start, so you can see exactly what the model is told.
 
-## 2. How I implemented it
+## 2. How I implemented the intention
 
-It is a Next.js app with two windows on a teal Win98 desktop.
+I made the conversation a place instead of a window. Each philosopher waits where their book puts them: Socrates
+under the plane tree by the Ilissus with the cicadas, Confucius by the apricot altar where he teaches. You arrive
+with Corbu, so there are always three of you, and you are a participant, not an audience. The instructions ask the
+philosopher to claim to know little, ask one question at a time, build on what was just agreed, and always hand the
+turn back to you. They do not lecture. Corbu sits in between: he cares about sunbeams, naps and dinner, he interrupts
+and wanders off, and that keeps the philosopher from becoming an oracle. Sometimes the cat's literal-mindedness lands
+closer to the truth than either of the humans. The scene is drawn as a small pixel garden, with the lines appearing
+as speech bubbles, so the exchange reads like a dialogue on a page more than a chat log.
 
-- **The wizard** (`app/_garden/BotPage.jsx`) asks five steps, like Windows' "Add New Hardware" wizard:
-  1. *Meet Corbu*: name, length (in stripes), mood, favorite nap spot, notes. These become a paragraph about the cat
-     at the end of the system prompt.
-  2. *The encounter*: who is in the garden, which picks the reading pack (Phaedrus, Analects, Frankenstein or none).
-  3. *Memory*: how much of the book the philosopher carries (just their manner, the assigned pages, a longer
-     selection, the whole book) and how they reach for it (the whole text in the prompt; keyword BM25 search; semantic
-     search with embeddings; or an agentic `search_pack` tool the model calls when it wants to).
-  4. *The conversation*: the mode, which writes the instructions (below).
-  5. *Finish*.
-- **The garden chat** (`app/_garden/CorbuChat.jsx`, `Garden.jsx`) is an instant-message window with a pixel scene on
-  top. Corbu, the philosopher and you are SVG pixel sprites. The model is asked to answer as a script: a scene line
-  in italics, then `**Socrates:**` / `**Corbu:**` lines. The client parses those into speech bubbles you can step
-  through, and turns the three `> ` lines at the end of every reply into buttons, so it plays like a text adventure.
-- **The model call** (`app/api/poetry-gem/chat/route.ts`) is the Poetry Gem chat route from class. It combines the
-  mode's instructions with the cat paragraph and a voice note for the philosopher, adds the reading by the chosen
-  method, calls Claude (through OpenRouter, using the Anthropic SDK) and streams the reply back as newline-delimited
-  JSON. Retrieval notes ("Socrates looked in the book for ...") appear in the chat log.
+The making of the bot is part of the piece, so it is staged as an old Windows 98 installation wizard: slow,
+step-by-step, a little ceremonial. Before you talk to anyone, you decide what the philosopher remembers. They can know
+the text "by heart", "listen for your words", "listen for your meaning", or "look it up when needed". These are the
+real ways the bot can use the book, and they echo the *Phaedrus*' own question about whether writing helps memory or
+replaces it. The instructions the bot receives are shown to you in a Notepad window before you start, so nothing
+about who is speaking, or why they speak that way, is hidden.
 
-## 3. Iterations
+## 3. How I iterated
 
-1. **The plain form.** The class activity started from a deliberately ugly HTML form with six fields (bot name, your
-   name, prompt, pack, material, delivery) that submitted to a class table. The task was to redesign it.
-2. **Win98 wizard, version one.** I turned the six fields into a wizard (Welcome, Instructions, Reading, Retrieval,
-   Cat properties, Finish), explained each retrieval method as something Corbu does ("sniffs for the same words you
-   used"), and added an instant-message window to try the bot before submitting. Corbu was still just a poetry
-   bot that wrote haiku or sonnets.
-3. **The garden.** The poems felt beside the point, so the bot became a scene. I reordered the wizard as a walk
-   (who Corbu is, who he meets, what they carry, what happens), drew pixel sprites for Socrates, Confucius, the
-   Creature and the Wanderer, added the garden with speech bubbles, and wrote new modes: *A walk with ...* and
-   *... questions you* (three-way Socratic dialogues), *Corbu the gadfly* (the cat questions you and never
-   answers), *The Oracle of Corbu* (prophecies at Delphi), and *Nap journal*. The cat's properties moved into the
-   prompt, so mood and nap spot actually change the conversation. The three suggested next moves came from
-   conversations stalling when I didn't know what to say. The windows became draggable, minimizable and resizable.
-4. **Standalone.** I moved it out of the class site into its own app: no Reset screen, no class submission. Before
-   deploying, the chat route stopped sending the book text (system prompt and retrieved passages) to the browser,
-   because the Analects pack is a copyrighted translation.
+The class exercise began as a plain form with six blanks: a name, a prompt, a reading, and how the bot should use
+it. Filling it in felt like configuring a machine. My first version turned the form into the wizard and gave the bot
+a body (Corbu, measured in stripes), but the bot still wrote poems about the reading. That was the wrong
+relationship. A poem is something you receive and read. It doesn't ask anything of you, and it was the opposite of
+what these teachers did.
+
+So I reorganized everything around an encounter. The wizard became a walk: who Corbu is, who he meets, what they
+carry, and what happens when they meet. Instead of poem forms, I wrote ways of meeting, each with a different
+balance of power. You can talk with Socrates as equals on a walk, or he can turn the questions on you, or Corbu
+himself can become the gadfly who never answers and only asks. There is also an oracle that speaks in riddles, and a
+nap journal where the cat misunderstands everything with great dignity. I kept one poem form, the sonnet, as a trace
+of where the project started. Corbu's mood and favorite nap spot went into his instructions, so choosing a sleepy
+cat or a judgmental one actually changes the conversation instead of being decoration. Testing it, I kept freezing
+when Socrates asked me something hard, which is exactly the burden the Socratic method puts on the student. So
+each reply now offers three possible next moves (one question, one action, one surprise). You can still say
+anything, but you are never stuck. Finally I took it out of the class exercise and gave it its own address, so
+it is a place to visit rather than an assignment to submit. Making it public raised a responsibility of its own:
+the Analects translation is under copyright, so the site uses the book to answer but never hands the text itself to
+visitors.
 
 ## 4. System prompt
 
@@ -200,6 +199,28 @@ depends on the model following a strict script. When it doesn't, the bubbles and
 opener ("Corbu sets off across the meadow") is sent as if the user said it. The whole-book options are slow and
 expensive, and because the Analects pack is a copyrighted translation the repo has to stay private. Finally, a
 public deployment spends one shared API key with no limits per visitor.
+
+## How it's built
+
+It is a Next.js app with two windows on a teal Win98 desktop.
+
+- **The wizard** (`app/_garden/BotPage.jsx`) asks five steps, like Windows' "Add New Hardware" wizard:
+  1. *Meet Corbu*: name, length (in stripes), mood, favorite nap spot, notes. These become a paragraph about the cat
+     at the end of the system prompt.
+  2. *The encounter*: who is in the garden, which picks the reading pack (Phaedrus, Analects, Frankenstein or none).
+  3. *Memory*: how much of the book the philosopher carries (just their manner, the assigned pages, a longer
+     selection, the whole book) and how they reach for it (the whole text in the prompt; keyword BM25 search; semantic
+     search with embeddings; or an agentic `search_pack` tool the model calls when it wants to).
+  4. *The conversation*: the mode, which writes the instructions (see section 4).
+  5. *Finish*.
+- **The garden chat** (`app/_garden/CorbuChat.jsx`, `Garden.jsx`) is an instant-message window with a pixel scene on
+  top. Corbu, the philosopher and you are SVG pixel sprites. The model is asked to answer as a script: a scene line
+  in italics, then `**Socrates:**` / `**Corbu:**` lines. The client parses those into speech bubbles you can step
+  through, and turns the three `> ` lines at the end of every reply into buttons, so it plays like a text adventure.
+- **The model call** (`app/api/poetry-gem/chat/route.ts`) is the Poetry Gem chat route from class. It combines the
+  mode's instructions with the cat paragraph and a voice note for the philosopher, adds the reading by the chosen
+  method, calls Claude (through OpenRouter, using the Anthropic SDK) and streams the reply back as newline-delimited
+  JSON. Retrieval notes ("Socrates looked in the book for ...") appear in the chat log.
 
 ## Run it locally
 
