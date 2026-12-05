@@ -2,26 +2,13 @@
 
 **Live:** https://corbus-garden.vercel.app
 
-A philosophy chatbot dressed up as a Windows 98 "Build-a-Bot Wizard". Corbu, a very long brown tabby cat, walks into a
-garden and meets Socrates (Plato, *Phaedrus*), Confucius (*The Analects*), the Creature (Shelley, *Frankenstein*) or
-a Wanderer with no book at all. You decide who is waiting there, how much of their book they carry, and what happens
-when the three of you meet. Then you go for a walk, and the conversation plays out in a pixel garden.
-
 ![The garden, mid-conversation with Socrates](docs/04-walk-socrates.jpg)
 
 ## 1. The project and the intention behind it
 
-The course readings are dialogues and sayings: Socrates talks his way through the *Phaedrus* under a plane tree, and
-the *Analects* is Confucius answering one disciple at a time. A chatbot is also a dialogue, but most chatbot
-interfaces look like a customer-service window, and the model in them answers and explains. I wanted the opposite:
-a bot that *questions* you, the way these two teachers did, and a place where the conversation feels like a walk
-rather than a query. Corbu is the way in. A lazy, proud cat that wanders off mid-argument lowers the stakes, makes
-the philosopher's questions funny instead of intimidating, and now and then says something accidentally profound.
-You are not an audience but the third person in the scene.
+Socrates talks his way through the *Phaedrus* under a plane tree, and the *Analects* is Confucius answering one disciple at a time. However, in contrast, most nowadays chatbot interfaces look like a customer-service window, always submitting regardless of the context. I wanted the opposite: a bot that questions the user, and a place where the conversation feels like a walk rather than a query.
 
-Building the bot is part of the piece. The wizard exposes the decisions that usually stay hidden: which text the bot
-has read, how it looks things up, and what instructions sit in front of every conversation. The system prompt is
-shown in a Notepad box before you start, so you can see exactly what the model is told.
+A cat is the way in. A lazy, proud cat that wanders off mid-argument lowers the stakes, makes the philosopher's questions realistic, and now and then says something accidentally profound. Gorbu's garden is a philosophy chatbot dressed up as a Windows 98 "Build-a-Bot Wizard". Corbu, a very long brown tabby cat, walks into a garden and meets Socrates (Plato, *Phaedrus*), Confucius (*The Analects*), the Creature (Shelley, *Frankenstein*) or a Wanderer with no book at all. The user can decide who is waiting there, how much of their book they carry, and what happens when the three of them meet. Then they go for a walk, and the conversation plays out in a pixel garden.
 
 ## 2. How I implemented the intention
 
