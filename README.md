@@ -182,7 +182,7 @@ uneven: a search sometimes comes back empty (0 passages for the plane tree), the
 words of a translation, and it is hard to tell from a reply how much it drew on the book. The scene format depends on
 the model following a strict script, and when it slips, the bubbles and choice buttons break. The opening line
 ("Corbu sets off across the meadow") appears as if the user said it. Carrying the whole book is slow and expensive,
-and because the Analects pack is a copyrighted translation the code has to stay private. Finally, the public site
+and the Analects pack is a copyrighted translation, shared here for class use. Finally, the public site
 runs on one shared API key with no limit per visitor.
 
 ## How it's built
@@ -225,4 +225,4 @@ pnpm dev                     # http://localhost:3000
 | `content/_poetry-gem/` | reading packs, poem prompts, precomputed vectors |
 
 Spun off from the Build-a-Bot activity of ENG 298AI. The Analects pack is Annping Chin's translation (Penguin
-Classics, 2014), which is under copyright. Keep this repo private.
+Classics, 2014), which is under copyright and included for class use.
