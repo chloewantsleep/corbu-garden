@@ -1,5 +1,7 @@
 # Corbu's Garden
 
+01 Chatbot Project · Chloe Ni · [English 298AI: Humanities AI Lab](https://english.fas.harvard.edu/english-298ai-humanities-ai-lab)
+
 **Live:** https://corbus-garden.vercel.app
 
 ![The garden, mid-conversation with Socrates](docs/04-walk-socrates.jpg)
