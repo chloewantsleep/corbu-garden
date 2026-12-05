@@ -6,49 +6,45 @@
 
 ## 1. The project and the intention behind it
 
-Socrates talks his way through the *Phaedrus* under a plane tree, and the *Analects* is Confucius answering one disciple at a time. However, in contrast, most nowadays chatbot interfaces look like a customer-service window, always submitting regardless of the context. I wanted the opposite: a bot that questions the user, and a place where the conversation feels like a walk rather than a query.
+Socrates talks his way through the *Phaedrus* under a plane tree, and the *Analects* is Confucius answering one disciple at a time. In contrast, most chatbot interfaces nowadays look like a customer-service window, always answering, whatever the context. I wanted the opposite: a bot that questions the user, and a place where the conversation feels like a walk rather than a query.
 
-A cat is the way in. A lazy, proud cat that wanders off mid-argument lowers the stakes, makes the philosopher's questions realistic, and now and then says something accidentally profound. Gorbu's garden is a philosophy chatbot dressed up as a Windows 98 "Build-a-Bot Wizard". Corbu, a very long brown tabby cat, walks into a garden and meets Socrates (Plato, *Phaedrus*), Confucius (*The Analects*), the Creature (Shelley, *Frankenstein*) or a Wanderer with no book at all. The user can decide who is waiting there, how much of their book they carry, and what happens when the three of them meet. Then they go for a walk, and the conversation plays out in a pixel garden.
+A cat is the way in. A lazy, proud cat that wanders off mid-argument lowers the stakes, makes the philosopher's questions realistic, and now and then says something accidentally profound. Corbu's Garden is a philosophy chatbot dressed up as a Windows 98 "Build-a-Bot Wizard". Corbu, a very long brown tabby cat, walks into a garden and meets Socrates (Plato, *Phaedrus*), Confucius (*The Analects*), the Creature (Shelley, *Frankenstein*) or a Wanderer with no book at all. The user can decide who is waiting there, how much of their book they carry, and what happens when the three of them meet. Then they go for a walk, and the conversation plays out in a pixel garden.
 
 ## 2. How I implemented the intention
 
-I made the conversation a place instead of a window. Each philosopher waits where their book puts them: Socrates
-under the plane tree by the Ilissus with the cicadas, Confucius by the apricot altar where he teaches. You arrive
-with Corbu, so there are always three of you, and you are a participant, not an audience. The instructions ask the
-philosopher to claim to know little, ask one question at a time, build on what was just agreed, and always hand the
-turn back to you. They do not lecture. Corbu sits in between: he cares about sunbeams, naps and dinner, he interrupts
-and wanders off, and that keeps the philosopher from becoming an oracle. Sometimes the cat's literal-mindedness lands
-closer to the truth than either of the humans. The scene is drawn as a small pixel garden, with the lines appearing
-as speech bubbles, so the exchange reads like a dialogue on a page more than a chat log.
+I made the conversation into a place. Each philosopher waits where their book puts them: Socrates under the plane
+tree by the Ilissus with the cicadas, Confucius by the apricot altar where he teaches. You arrive with Corbu, so there
+are always three of you, and you take part in the scene. The instructions ask the philosopher to claim to know
+little, ask one question at a time, build on what was just agreed, and always hand the turn back to you. Corbu sits in
+between. He cares about sunbeams, naps and dinner, he interrupts and wanders off, and he keeps the philosopher human.
+Sometimes the cat's literal-mindedness lands closest to the truth. The scene is drawn as a small pixel garden with
+the lines appearing as speech bubbles, so the exchange reads like a dialogue on a page.
 
-The making of the bot is part of the piece, so it is staged as an old Windows 98 installation wizard: slow,
-step-by-step, a little ceremonial. Before you talk to anyone, you decide what the philosopher remembers. They can know
-the text "by heart", "listen for your words", "listen for your meaning", or "look it up when needed". These are the
-real ways the bot can use the book, and they echo the *Phaedrus*' own question about whether writing helps memory or
-replaces it. The instructions the bot receives are shown to you in a Notepad window before you start, so nothing
-about who is speaking, or why they speak that way, is hidden.
+Making the bot is part of the piece, so it is staged as an old Windows 98 installation wizard: slow, step by step,
+a little ceremonial. Before you talk to anyone, you decide what the philosopher remembers. They can know the text
+"by heart", "listen for your words", "listen for your meaning", or "look it up when needed". These are the real ways
+the bot can use the book, and they echo the *Phaedrus*' own question about whether writing helps memory or replaces
+it. The instructions the bot receives are shown to you in a Notepad window before you start, so you can see who is
+speaking and why they speak that way.
 
 ## 3. How I iterated
 
 The class exercise began as a plain form with six blanks: a name, a prompt, a reading, and how the bot should use
 it. Filling it in felt like configuring a machine. My first version turned the form into the wizard and gave the bot
-a body (Corbu, measured in stripes), but the bot still wrote poems about the reading. That was the wrong
-relationship. A poem is something you receive and read. It doesn't ask anything of you, and it was the opposite of
-what these teachers did.
+a body (Corbu, measured in stripes), and the bot wrote poems about the reading. A poem is something you receive and
+read, and these two teachers worked by asking. So the poems had to go.
 
-So I reorganized everything around an encounter. The wizard became a walk: who Corbu is, who he meets, what they
-carry, and what happens when they meet. Instead of poem forms, I wrote ways of meeting, each with a different
-balance of power. You can talk with Socrates as equals on a walk, or he can turn the questions on you, or Corbu
-himself can become the gadfly who never answers and only asks. There is also an oracle that speaks in riddles, and a
-nap journal where the cat misunderstands everything with great dignity. I kept one poem form, the sonnet, as a trace
-of where the project started. Corbu's mood and favorite nap spot went into his instructions, so choosing a sleepy
-cat or a judgmental one actually changes the conversation instead of being decoration. Testing it, I kept freezing
-when Socrates asked me something hard, which is exactly the burden the Socratic method puts on the student. So
-each reply now offers three possible next moves (one question, one action, one surprise). You can still say
-anything, but you are never stuck. Finally I took it out of the class exercise and gave it its own address, so
-it is a place to visit rather than an assignment to submit. Making it public raised a responsibility of its own:
-the Analects translation is under copyright, so the site uses the book to answer but never hands the text itself to
-visitors.
+I reorganized everything around an encounter. The wizard became a walk: who Corbu is, who he meets, what they carry,
+and what happens when they meet. In place of poem forms, I wrote ways of meeting, each with its own balance of power.
+You can talk with Socrates as equals on a walk, he can turn the questions on you, or Corbu himself can become the
+gadfly who only asks. There is also an oracle that speaks in riddles, and a nap journal where the cat misunderstands
+everything with great dignity. I kept one poem form, the sonnet, as a trace of where the project started. Corbu's
+mood and favorite nap spot went into his instructions, so a sleepy cat and a judgmental cat lead to different
+conversations. Testing it, I kept freezing when Socrates asked me something hard, which is exactly the burden the
+Socratic method puts on the student. So each reply now offers three possible next moves (one question, one action,
+one surprise), and you can always type your own. Finally I took it out of the class exercise and gave it its own
+address, so it became a place to visit. Making it public came with a responsibility: the Analects translation is
+under copyright, so the site uses the book to answer and keeps the text itself on the server.
 
 ## 4. System prompt
 
@@ -169,23 +165,23 @@ the retrieval messages the chat shows.
 
 ## 7. Reflection: strengths and weaknesses
 
-**Strengths.** The bot does what I hoped: it asks instead of answering. Socrates and Confucius keep turning the
-question back to the passerby, and the readings come through in recognizable form. Socrates brings in the
-*Phaedrus*' cicada myth, Confucius cites the shao and wu music (3.25) and Zigong's "poor but joyful" (1.15), and the
-gadfly arrives at the *Phaedrus*' argument about writing and memory without being told to. Corbu works as a foil:
-his lines are where the humor is, and sometimes, like "Nobody designed it for me. It just has the right flatness,"
-he makes the sharpest point. The wizard makes the bot's construction legible, since you can watch the prompt change
-as you pick a mode or a mood. The three suggested moves keep the walk going when you don't know what to say.
+**Strengths.** The bot does what I hoped: it asks. Socrates and Confucius keep turning the question back to the
+passerby, and the readings come through in recognizable form. Socrates brings in the *Phaedrus*' cicada myth,
+Confucius cites the shao and wu music (3.25) and Zigong's "poor but joyful" (1.15), and the gadfly arrives at the
+*Phaedrus*' argument about writing and memory on its own. Corbu works as a foil: his lines carry the humor, and
+sometimes, like "Nobody designed it for me. It just has the right flatness," he makes the sharpest point. The wizard
+makes the bot's construction legible, since you can watch the prompt change as you pick a mode or a mood. The three
+suggested moves keep the walk going.
 
-**Weaknesses.** Every reply ends with a question by design, which turns into a rhythm after a few turns: it can
-feel like being interviewed, where the real dialogues had longer speeches and real disagreement. The philosophers
-are gentle and flattering ("You strike me a fair blow") rather than stubborn. Retrieval is uneven: the agentic
-search sometimes comes back empty (0 passages for the plane tree), keyword search only matches exact words in a
-translation's vocabulary, and it is hard to tell from a reply how much it actually used the book. The scene format
-depends on the model following a strict script. When it doesn't, the bubbles and choice buttons break. The
-opener ("Corbu sets off across the meadow") is sent as if the user said it. The whole-book options are slow and
-expensive, and because the Analects pack is a copyrighted translation the repo has to stay private. Finally, a
-public deployment spends one shared API key with no limits per visitor.
+**Weaknesses.** Every reply ends with a question by design, and after a few turns that becomes a rhythm that can
+feel like an interview. The real dialogues have longer speeches and real disagreement. The philosophers are gentle
+and flattering ("You strike me a fair blow"), where Socrates in the texts can be stubborn and sharp. Using the book is
+uneven: a search sometimes comes back empty (0 passages for the plane tree), the keyword search only matches the exact
+words of a translation, and it is hard to tell from a reply how much it drew on the book. The scene format depends on
+the model following a strict script, and when it slips, the bubbles and choice buttons break. The opening line
+("Corbu sets off across the meadow") appears as if the user said it. Carrying the whole book is slow and expensive,
+and because the Analects pack is a copyrighted translation the code has to stay private. Finally, the public site
+runs on one shared API key with no limit per visitor.
 
 ## How it's built
 
